@@ -31,6 +31,7 @@ nav a{padding:12px 0 10px;color:#C4D2E6;text-decoration:none;font-weight:600;fon
 nav a[aria-current]{color:#fff;border-color:#fff}
 main.w{padding-top:18px;padding-bottom:36px}
 .jo{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.jt{margin:0 0 6px;font-size:16px;line-height:1.3}
 .jo li{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.35;color:var(--mu)}
 .jo strong{display:block;color:var(--ink);font-size:15px;overflow-wrap:anywhere}
 .jo .dv{margin:0 0 6px}
@@ -124,7 +125,7 @@ footer.w{color:var(--mu);font-size:13px;padding-bottom:32px}
 <main class="w">
 <div id="v1">
 <div class="dos" id="dos"><div id="li">
-<ul class="jo" id="jo" aria-label="Sedes de la jornada 1"></ul>
+<div id="jo"></div>
 <input class="f" type="search" id="q" placeholder="Buscar equipo" aria-label="Buscar equipo" autocomplete="off">
 <ol class="tab" id="cl"></ol></div>
 <div id="eq"></div></div>
@@ -162,6 +163,8 @@ const D={"a":[["Isabel","Alberca Rodrigo","F",3,"Challengers",null,0],["Alejandr
 // equipo: categoría, nick, 12 deportistas, posiciones que no puntúan, total
 const PR=['Salto','Speed Slalom','Derrapes','Battle'],DV=['?','1ª','2ª','3ª'];
 const SE={f:[[2,'Ibiza','7 y 8 nov'],[3,'Avilés','19 y 20 dic'],[1,'San Agustín del Guadalix','24 ene',1]],m:[[2,'Ibiza','7 y 8 nov'],[1,'San Agustín del Guadalix','24 ene',1]]};
+// jornada 2: división y sede (sin fecha todavía)
+const S2={f:[[2,'Cáceres'],[3,'Zaragoza'],[1,'Zaragoza']],m:[[2,'Cáceres'],[1,'Zaragoza']]};
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),N=x=>String(x).replace('.',','),
  Z=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),S=p=>p?p.reduce((a,b)=>a+b,0):0;
 const A=D.a.map(([n,a,s,d,l,p,e],i)=>({i,n,a,s:s.toLowerCase(),d,l,p,e,t:S(p),z:Z(n+' '+a+' '+n)}));
@@ -176,7 +179,7 @@ const corto=a=>{const w=a.a.split(' ');let r=[];for(const x of w){r.push(x);if(!
 function lista(sel){
  const L=T.filter(t=>t.c===c),mx=L[0].t,f=L.filter(t=>Z(t.n).includes(Z(st.q.trim())));
  $('cl').innerHTML=f.map(t=>`<li><a class="eq" href="#${t.id}" ${sel===t?'aria-current="true"':''}><span class="po ${t.r<4?'d'+t.r:''}">${t.r}</span><span><b>${E(t.n)}</b><i aria-hidden="true">${[2,3,1].map(d=>`<u class="d${d}" style="width:${t.d[d]/mx*100}%"></u>`).join('')}</i></span><span class="pt">${N(t.t)}</span></a></li>`).join('')||'<li class="no">Ningún equipo con ese nombre.</li>';
- $('jo').innerHTML=SE[c].map(([d,s,f,p])=>`<li class="${p?'pe':''}"><span class="dv d${d}">${DV[d]}</span><strong>${s}</strong>${p?'Cierra el ':''}${f}</li>`).join('');
+ $('jo').innerHTML=[['Jornada 1',SE],['Jornada 2',S2]].map(([t,X])=>`<h2 class="jt">${t}</h2><ul class="jo">${X[c].map(([d,s,f,p])=>`<li class="${p||!f?'pe':''}"><span class="dv d${d}">${DV[d]}</span><strong>${s}</strong>${f?(p?'Cierra el ':'')+f:''}</li>`).join('')}</ul>`).join('');
 }
 function equipo(t){
  const L=T.filter(o=>o.c===c),i=L.indexOf(t),a=L[i-1],b=L[i+1];
