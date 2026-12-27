@@ -188,7 +188,7 @@ function lista(sel){
 function equipo(t){
  const L=T.filter(o=>o.c===c),i=L.indexOf(t),a=L[i-1],b=L[i+1];
  const ju=k=>{const x=A[t.j[k]],nul=t.z.includes(k)||t.j.indexOf(t.j[k])<k;return `<button class="ju" data-a="${x.i}"><span class="ci d${x.d}">${nul?0:ver(x)}<em>${DV[x.d]}</em></span><span class="pl"><b>${E(corto(x))}</b>${E(x.n)}</span></button>`};
- const fila=ks=>`<div class="fi">${ks.map(ju).join('')}</div>`,falta=t.j.filter(j=>pend(A[j])).length;
+ const fila=ks=>`<div class="fi">${ks.map(ju).join('')}</div>`,falta=new Set(t.j.filter(j=>pend(A[j]))).size;
  const no=[];if(t.z.length)no.push(`Equipo inscrito con la jornada 1 ya empezada. No ${t.z.length>1?'suman':'suma'} los puntos que ya ${t.z.length>1?'tenían':'tenía'} ${t.z.map(k=>E(A[t.j[k]].n+' '+corto(A[t.j[k]]))).join(', ').replace(/, ([^,]*)$/,(_,x)=>(/^I/.test(x)?' e ':' y ')+x)}.`);
  const rp=t.j.filter((j,k)=>t.j.indexOf(j)<k);if(rp.length)no.push(`${E(A[rp[0]].n+' '+corto(A[rp[0]]))} está dos veces en el equipo y solo suma una.`);
  $('eq').innerHTML=`<a class="vo" href="#${c==='f'?'femenino':'masculino'}">‹ Clasificación</a><article class="te"><div class="th">${a?`<a href="#${a.id}" aria-label="Equipo anterior: ${E(a.n)}">‹</a>`:'<span></span>'}<div><p>${t.r}.º en ${c==='f'?'femenino':'masculino'}</p><h2>${E(t.n)}</h2><span class="tt">${N(t.t)} <small>puntos</small></span></div>${b?`<a href="#${b.id}" aria-label="Equipo siguiente: ${E(b.n)}">›</a>`:'<span></span>'}</div>
