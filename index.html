@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Liga Virtual IF</title>
-<meta name="claude:search" content="Clasificación y equipos de la Liga Virtual Inline Freestyle, una liga tipo Fantasy con los puntos reales de la liga nacional. Se elige categoría femenina o masculina, se abre un equipo y se ve su alineación en pirámide sobre un parqué, con los puntos de cada deportista. Incluye buscador de deportistas, listados por división y reglamento.">
+<meta name="claude:search" content="Clasificación y equipos de la Liga Virtual Inline Freestyle, una liga tipo Fantasy con los puntos reales de la liga nacional. Se elige categoría femenina o masculina, se abre un equipo y se ve su alineación en pirámide sobre un parqué, con los puntos de cada deportista. Incluye buscador de deportistas, listados por nivel y reglamento.">
 <meta name="description" content="Clasificación, equipos y reglamento de la Liga Virtual Inline Freestyle.">
 <meta property="og:title" content="Liga Virtual IF"><meta property="og:description" content="Mira la clasificación y la alineación de cada equipo."><meta property="og:type" content="website"><meta property="og:url" content="https://soyspeaker.github.io/liga-virtual-if/"><meta property="og:image" content="https://soyspeaker.github.io/liga-virtual-if/compartir.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon-32.png"><link rel="apple-touch-icon" href="icono-180.png"><meta name="theme-color" content="#0F2344">
@@ -92,7 +92,7 @@ select.f{padding-right:34px;background:var(--sf) url("data:image/svg+xml,%3Csvg 
 .lt .tab{margin:0}
 .ln{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:6px 14px;border:0;background:none;text-align:left;line-height:1.25}
 .ln:hover{background:var(--hv)}
-.ln b{flex:1;font-weight:600;overflow-wrap:anywhere}.ln small{flex:none;color:var(--mu);font-size:13px}
+.ln b{flex:1;font-weight:600;overflow-wrap:anywhere}.ln .po{flex:none}
 .mas{width:100%;margin-top:12px}
 .rg{display:grid;gap:14px}
 .rg section{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:18px}
@@ -151,7 +151,7 @@ footer.w{color:var(--mu);font-size:13px;padding-bottom:32px}
 <p class="ct" id="an" aria-live="polite"></p>
 <ul class="tab" id="as"></ul><button class="bt s mas" id="am">Ver más</button>
 </div>
-<div id="v4" hidden><div class="sg" id="ls" role="group" aria-label="Ir a una división"></div><div class="lt" id="lt"></div></div>
+<div id="v4" hidden><div class="sg" id="ls" role="group" aria-label="Ir a un nivel"></div><div class="lt" id="lt"></div></div>
 <div id="v3" class="rg" hidden>
 <section><h2>Tu equipo tiene 12 patinadores</h2><div class="cu"><div><b>2</b>Top Level</div><div><b>4</b>Elite</div><div><b>6</b>Challengers</div></div>
 <p>Puedes inscribir dos equipos, uno femenino y otro masculino. Cada uno debe llevar un mínimo por división:</p>
@@ -215,9 +215,9 @@ function depor(){
  $('am').hidden=L.length<=st.n;
 }
 function listados(){
- const G=(c==='f'?[1,2,3]:[1,2]).map(d=>[d,A.filter(a=>a.s===c&&a.d===d).sort((a,b)=>a.a.localeCompare(b.a,'es')||a.n.localeCompare(b.n,'es'))]);
- $('ls').innerHTML=G.map(([d,L])=>`<button data-l="${d}">${DV[d]} (${L.length})</button>`).join('');
- $('lt').innerHTML=G.map(([d,L])=>`<section id="l${d}"><h2><span class="dv d${d}">${DV[d]}</span>División<small>${L.length} ${c==='f'?'patinadoras':'patinadores'}</small></h2><ol class="tab">${L.map(a=>`<li><button class="ln" data-a="${a.i}"><b>${E(a.a[0].toUpperCase()+a.a.slice(1))}, ${E(a.n)}</b><small>${a.l}</small></button></li>`).join('')}</ol></section>`).join('');
+ const G=['Top Level','Elite','Challengers'].map(l=>[l,A.filter(a=>a.s===c&&a.l===l&&a.d<4).sort((a,b)=>a.a.localeCompare(b.a,'es')||a.n.localeCompare(b.n,'es'))]);
+ $('ls').innerHTML=G.map(([l],k)=>`<button data-l="${k}">${l}</button>`).join('');
+ $('lt').innerHTML=G.map(([l,L],k)=>`<section id="l${k}"><h2>${l}<small>${L.length} ${c==='f'?'patinadoras':'patinadores'}</small></h2><ol class="tab">${L.map(a=>`<li><button class="ln" data-a="${a.i}"><span class="po d${a.d}">${DV[a.d]}</span><b>${E(a.a[0].toUpperCase()+a.a.slice(1))}, ${E(a.n)}</b></button></li>`).join('')}</ol></section>`).join('');
 }
 function ficha(a){
  const en=T.filter(t=>t.j.includes(a.i)),se=SE[a.s].find(s=>s[0]===a.d);
