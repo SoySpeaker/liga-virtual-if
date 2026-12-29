@@ -165,13 +165,13 @@ footer.w{color:var(--mu);font-size:13px;padding-bottom:32px}
 <p>Puedes inscribir dos equipos, uno femenino y otro masculino. Cada uno debe llevar un mínimo por división:</p>
 <ul><li><strong>Femenino:</strong> 2 patinadoras de 1ª, 2 de 2ª y 2 de 3ª.</li><li><strong>Masculino:</strong> 4 patinadores de 1ª y 4 de 2ª.</li></ul><p>El resto, hasta 12, puede ser de cualquier división.</p></section>
 <section><h2>Sumas los puntos reales</h2><p>Cada patinador te da exactamente los puntos que le otorga la Real Federación Española de Patinaje en cada prueba o sede.</p><p>La suma de tus 12 deportistas en cada jornada decide tu posición en la clasificación general.</p></section>
-<section><h2>No se cambia a quien ya ha competido</h2><p>Una jornada va desde que compite la primera división hasta que termina la última. La jornada 1 empezó el 7 de noviembre de 2026 en Ibiza (2ª) y se cierra el 24 de enero de 2027 en San Agustín del Guadalix (1ª).</p>
+<section><h2>No se cambia a quien ya ha competido</h2><p>Una jornada va desde que compite la primera división hasta que termina la última. La jornada 1 empezó el 7 de noviembre de 2026 en Ibiza (2ª) y se cierra el 24 de enero de 2027 en San Agustín del Guadalix (1ª). La jornada 2 va del 13 de febrero al 4 de abril de 2027.</p>
 <ul><li>Cuando una división empieza a competir, sus patinadores quedan bloqueados: no puedes quitarlos ni añadir otros de esa división.</li><li>A los de las divisiones que aún no han competido puedes cambiarlos las veces que quieras, respetando los mínimos.</li><li>Al terminar la última división se desbloquea todo, hasta el primer evento de la jornada siguiente.</li></ul>
 <p><strong>Ejemplo:</strong> tienes 4 patinadoras de 2ª, 3 de 3ª y 5 de 1ª. Si empieza la 2ª, esas 4 quedan fijas. Las otras 8 puedes reorganizarlas, por ejemplo en 2 de 1ª y 6 de 3ª, hasta el día antes de la sede de 3ª.</p></section>
 <section><h2>Los cambios se piden desde la app</h2><ol><li>Abre tu equipo y pulsa <strong>Solicitar cambio</strong>.</li><li>Elige quién sale y quién entra. Tienen que ser del mismo nivel: Top Level, Elite o Challengers. La app te avisa si no llegas a los mínimos o si la división está bloqueada.</li><li>Se abre un correo ya escrito. Envíalo <strong>desde la dirección con la que inscribiste el equipo</strong>, porque así se comprueba que es tuyo.</li></ol>
 <p>Cada solicitud se revisa a mano. El cambio es válido cuando aparece en la app, y no se acepta si toca una división bloqueada.</p>
 <p>Si no se te abre el correo, copia la solicitud y envíala a <a href="mailto:speakersoy@gmail.com">speakersoy@gmail.com</a>. No reenvíes el formulario de inscripción, porque se registraría como un equipo nuevo.</p></section>
-<section><h2>Documentos</h2><div class="ac"><a class="bt" href="https://docs.google.com/forms/d/e/1FAIpQLSeN1uqWDhb8QamHVxQTVicdt3fKm2Y3jJiRnMAnvjnt2iELFQ/viewform">Crear equipo</a><a class="bt s" href="https://drive.google.com/file/d/1DNKZSL7NaeacVaJYxxwPq7S90O5Su6jB/view">Reglamento oficial (PDF)</a></div></section>
+<section><h2>Documentos</h2><div class="ac"><a class="bt" href="https://docs.google.com/forms/d/e/1FAIpQLSeN1uqWDhb8QamHVxQTVicdt3fKm2Y3jJiRnMAnvjnt2iELFQ/viewform">Crear equipo</a><a class="bt s" href="https://soyspeaker.github.io/liga-virtual-if/reglamento.pdf">Reglamento oficial (PDF)</a></div></section>
 </div>
 </main>
 <footer class="w">Una idea original de Aitor Valderrama Hidalgo y Animaciones QR.</footer>
@@ -183,11 +183,11 @@ const D={"a":[["Isabel","Alberca Rodrigo","F",3,"Challengers",null,0],["Alejandr
 // deportista: nombre, apellidos, sexo, división (4 = baja 26/27), nivel, puntos [salto, speed, derrapes, battle], veces elegido
 // equipo: categoría, nick, 12 deportistas, posiciones que no puntúan, total
 const PR=['Salto','Speed Slalom','Derrapes','Battle'],DV=['?','1ª','2ª','3ª','Baja'];
-const SE={f:[[2,'Ibiza','7 y 8 nov'],[3,'Avilés','19 y 20 dic'],[1,'San Agustín del Guadalix','24 ene',1]],m:[[2,'Ibiza','7 y 8 nov'],[1,'San Agustín del Guadalix','24 ene',1]]};
-// jornada 2: división y sede (sin fecha todavía)
-const S2={f:[[2,'Cáceres'],[3,'Zaragoza'],[1,'Zaragoza']],m:[[2,'Cáceres'],[1,'Zaragoza']]};
-// división: desde qué día está bloqueada y hasta cuál (el último de la jornada). La 1ª compite el fin de semana del 24 de enero.
-const BL={2:['2026-11-07','2027-01-24'],3:['2026-12-19','2027-01-24'],1:['2027-01-23','2027-01-24']},MIN={f:{1:2,2:2,3:2},m:{1:4,2:4}},CORREO='speakersoy@gmail.com';
+const SE={f:[[2,'Ibiza','7 y 8 nov'],[3,'Avilés','19 y 20 dic'],[1,'San Agustín del Guadalix','23 y 24 ene',1]],m:[[2,'Ibiza','7 y 8 nov'],[1,'San Agustín del Guadalix','23 y 24 ene',1]]};
+// jornada 2. El 1 del final marca las sedes que aún no se han disputado
+const S2={f:[[2,'Cáceres','13 y 14 feb',1],[3,'Zaragoza','6 y 7 mar',1],[1,'Zaragoza','3 y 4 abr',1]],m:[[2,'Cáceres','13 y 14 feb',1],[1,'Zaragoza','3 y 4 abr',1]]};
+// cuándo se bloquea cada división, según el calendario de la liga: [división, primer día de su sede, último día de la jornada]
+const BL=[[2,'2026-11-07','2027-01-24'],[3,'2026-12-19','2027-01-24'],[1,'2027-01-23','2027-01-24'],[2,'2027-02-13','2027-04-04'],[3,'2027-03-06','2027-04-04'],[1,'2027-04-03','2027-04-04']],MIN={f:{1:2,2:2,3:2},m:{1:4,2:4}},CORREO='speakersoy@gmail.com';
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),N=x=>String(x).replace('.',','),
  Z=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),S=p=>p?p.reduce((a,b)=>a+b,0):0;
 const A=D.a.map(([n,a,s,d,l,p,e],i)=>({i,n,a,s:s.toLowerCase(),d,l,p,e,t:S(p),z:Z(n+' '+a+' '+n)}));
@@ -202,7 +202,7 @@ const corto=a=>{const w=a.a.split(' ');let r=[];for(const x of w){r.push(x);if(!
 function lista(sel){
  const L=T.filter(t=>t.c===c),mx=L[0].t,f=L.filter(t=>Z(t.n).includes(Z(st.q.trim())));
  $('cl').innerHTML=f.map(t=>`<li><a class="eq" href="#${t.id}" ${sel===t?'aria-current="true"':''}><span class="po ${t.r<4?'d'+t.r:''}">${t.r}</span><span><b>${E(t.n)}</b><i aria-hidden="true">${[2,3,1].map(d=>`<u class="d${d}" style="width:${t.d[d]/mx*100}%"></u>`).join('')}</i></span><span class="pt">${N(t.t)}</span></a></li>`).join('')||'<li class="no">Ningún equipo con ese nombre.</li>';
- $('jo').innerHTML=[['Jornada 1',SE],['Jornada 2',S2]].map(([t,X])=>`<h2 class="jt">${t}</h2><ul class="jo">${X[c].map(([d,s,f,p])=>`<li class="${p||!f?'pe':''}"><span class="dv d${d}">${DV[d]}</span><strong>${s}</strong>${f?(p?'Cierra el ':'')+f:''}</li>`).join('')}</ul>`).join('');
+ $('jo').innerHTML=[['Jornada 1',SE],['Jornada 2',S2]].map(([t,X])=>`<h2 class="jt">${t}</h2><ul class="jo">${X[c].map(([d,s,f,p])=>`<li class="${p?'pe':''}"><span class="dv d${d}">${DV[d]}</span><strong>${s}</strong>${f}</li>`).join('')}</ul>`).join('');
 }
 function equipo(t){
  const L=T.filter(o=>o.c===c),i=L.indexOf(t),a=L[i-1],b=L[i+1];
@@ -219,7 +219,7 @@ function equipo(t){
 // en ordenador, si el equipo no cabe entero, se queda fijo por abajo para que el botón siempre se alcance
 const fija=()=>{$('eq').style.top=Math.min(14,innerHeight-$('eq').offsetHeight-14)+'px'};
 // Solicitud de cambio: no toca nada, solo redacta el correo que envía el dueño del equipo
-const hoy=()=>new Date().toLocaleDateString('sv'),bloq=d=>!!BL[d]&&hoy()>=BL[d][0]&&hoy()<=BL[d][1],nom=a=>a.a[0].toUpperCase()+a.a.slice(1)+', '+a.n,
+const hoy=()=>new Date().toLocaleDateString('sv'),bloq=d=>BL.some(b=>b[0]===d&&hoy()>=b[1]&&hoy()<=b[2]),nom=a=>a.a[0].toUpperCase()+a.a.slice(1)+', '+a.n,
  lv=k=>k<2?'Top Level':k<6?'Elite':'Challengers',dvt=a=>a.d===4?'Baja 26/27':DV[a.d];
 function solicitar(t){
  const cs=[];let k=-1;const sx=t.c==='f'?'femenino':'masculino';
@@ -273,7 +273,7 @@ function listados(){
 function ficha(a){
  const en=T.filter(t=>t.j.includes(a.i)),se=SE[a.s].find(s=>s[0]===a.d);
  $('dg').innerHTML=`<div class="dh"><div><h2 id="dn">${E(a.n)} ${E(a.a)}</h2><p>${[a.l,a.d===4?'Baja 26/27':DV[a.d]+' División'].filter(Boolean).join(', ')}</p></div><button class="x" aria-label="Cerrar">✕</button></div>
-${a.p?`<div class="pr">${a.p.map((p,k)=>`<div><b>${N(p)}</b>${PR[k]}</div>`).join('')}</div><p class="nt"><strong>${N(a.t)} puntos</strong> en ${se[1]}</p>`:`<p class="nt">${a.d===1?'Aún no ha competido. La 1ª División empieza en San Agustín del Guadalix y la jornada se cierra el 24 de enero.':a.d===4?'Ha causado baja en su club y no puede sumar puntos esta temporada.':`No sale en los resultados de ${se[1]}, así que suma 0.`}</p>`}
+${a.p?`<div class="pr">${a.p.map((p,k)=>`<div><b>${N(p)}</b>${PR[k]}</div>`).join('')}</div><p class="nt"><strong>${N(a.t)} puntos</strong> en ${se[1]}</p>`:`<p class="nt">${a.d===1?'Aún no ha competido. La 1ª División compite en San Agustín del Guadalix el 23 y 24 de enero.':a.d===4?'Ha causado baja en su club y no puede sumar puntos esta temporada.':`No sale en los resultados de ${se[1]}, así que suma 0.`}</p>`}
 <h3>${en.length?`En ${en.length} ${en.length===1?'equipo':'equipos'}`:'No está en ningún equipo'}</h3><div class="en">${en.map(t=>`<a href="#${t.id}">${E(t.n)}</a>`).join('')}</div>`;
  $('dg').showModal();
 }
