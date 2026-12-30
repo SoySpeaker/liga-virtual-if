@@ -221,6 +221,8 @@ const fija=()=>{$('eq').style.top=Math.min(14,innerHeight-$('eq').offsetHeight-1
 // Solicitud de cambio: no toca nada, solo redacta el correo que envía el dueño del equipo
 const hoy=()=>new Date().toLocaleDateString('sv'),bloq=d=>BL.some(b=>b[0]===d&&hoy()>=b[1]&&hoy()<=b[2]),nom=a=>a.a[0].toUpperCase()+a.a.slice(1)+', '+a.n,
  lv=k=>k<2?'Top Level':k<6?'Elite':'Challengers',dvt=a=>a.d===4?'Baja 26/27':DV[a.d];
+// Yahoo Mail estropea los acentos y la ª de los enlaces de correo: el correo va sin ellos (1ª se escribe 1a). La copia sí los lleva.
+const llano=s=>encodeURIComponent(s.normalize('NFKD').replace(/ø/g,'o').replace(/ł/g,'l').replace(/[^\r\n\x20-\x7e]/g,''));
 function solicitar(t){
  const cs=[];let k=-1;const sx=t.c==='f'?'femenino':'masculino';
  $('sc').innerHTML=`<div class="dh"><div><h2 id="sn">Solicitar cambio</h2><p>${E(t.n)}, ${sx}</p></div><button class="x" aria-label="Cerrar" data-x>✕</button></div>
@@ -251,7 +253,7 @@ function solicitar(t){
  $('s3').oninput=lista;$('s8').oninput=()=>{$('s9').hidden=true};
  $('s4').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;cs.push({k,s:A[t.j[k]],e:A[b.dataset.e]});pinta();$('s5').scrollIntoView({block:'nearest'})};
  $('s5').onclick=e=>{const b=e.target.closest('[data-q]');if(b){cs.splice(+b.dataset.q,1);pinta()}};
- $('sm1').onclick=()=>{if(listo())location.href=`mailto:${CORREO}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(texto())}`};
+ $('sm1').onclick=()=>{if(listo())location.href=`mailto:${CORREO}?subject=${llano(asunto)}&body=${llano(texto())}`};
  $('sm2').onclick=async()=>{if(!listo())return;const x=`Para: ${CORREO}\r\nAsunto: ${asunto}\r\n\r\n${texto()}`;let ok=true;
   try{await navigator.clipboard.writeText(x)}catch{const a=document.createElement('textarea');a.value=x;$('sc').append(a);a.select();ok=document.execCommand('copy');a.remove()}
   $('s0').textContent=ok?`Solicitud copiada. Pégala en un correo para ${CORREO}.`:'No se ha podido copiar. Escribe a '+CORREO+' con el cambio.'};
